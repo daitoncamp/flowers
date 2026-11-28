@@ -99,12 +99,16 @@ body{
 @media screen and (max-width:574px){
     .greetings{
         display: block;
-        font-size: 4rem;
+        /* el tamaño sigue al ancho de la pantalla para que el saludo no se corte a mitad de palabra */
+        font-size: 10vw;
+        white-space: nowrap;
         font-weight: 800;
         text-align: center;
     }
     .description{
-        font-size: 2rem;
+        font-size: 1.4rem;
+        text-align: center;
+        padding: 0 16px;
     }
     
     .button a{
