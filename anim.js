@@ -35,6 +35,8 @@ var lyrics = document.querySelector("#lyrics");
 
 // Animar las letras
 function updateLyrics() {
+  // La letra está comentada arriba; sin datos no hay nada que mostrar
+  if (typeof lyricsData === "undefined") return;
   var time = Math.floor(audio.currentTime);
   var currentLine = lyricsData.find(
     (line) => time >= line.time && time < line.time + 6
@@ -68,5 +70,4 @@ function ocultarTitulo() {
   }, 3000); // Espera 3 segundos antes de ocultar completamente
 }
 
-// Llama a la función después de 216 segundos (216,000 milisegundos)
-setTimeout(ocultarTitulo, 216000);
+// El título ahora lo controla js/juego.js

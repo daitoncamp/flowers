@@ -5,23 +5,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/juego.css" />
     <link rel="icon" href="img/flowers.png" type="image/x-icon" />
     <title>Flower</title>
   </head>
   <body class="container">
-    <audio src="sound/flores.mp3" autoplay></audio>
+    <audio src="sound/flores.mp3" preload="auto" loop></audio>
     <div id="lyrics">
      
     </div>
     <h1 class="titulo">Estas flores amarillas van dedicadas para ti. <br> <br>
       Que tengas un excelente día ;).</h1>
 
-      <script>
-  setTimeout(() => {
-    document.querySelector(".titulo").style.display = "none";
-  }, 8000);
-</script>
-  
     <div class="night"></div>
     <div class="flowers">
       <div class="flower flower--1">
@@ -333,6 +328,7 @@
       </div>
     </div>
     <script src="anim.js"></script>
-    <script src="main.js"></script>
+    <div id="capa-juego"></div>
+    <script src="js/juego.js"></script>
   </body>
 </html>
