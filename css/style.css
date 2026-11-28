@@ -15,25 +15,27 @@ body{
 }
 
 .botones{
-    padding: 9px;
+    display: inline-block;
+    padding: 12px 28px;
     border-radius: 80px;
-    background-color: transparent;
-    border: none;
-}
-
-.botones a{
     background-color: #1c1c16;
-    padding: 9px;
-    border-radius: 80px;
-    -webkit-border-radius: 80px;
-    -moz-border-radius: 80px;
-    -ms-border-radius: 80px;
-    -o-border-radius: 80px;
-
+    border: 1px solid rgba(246, 255, 0, 0.4);
+    color: #fff !important;
+    animation: pulso 2.4s ease-in-out infinite;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease;
 }
 
-.botones a:focus{
-    background-color: rgb(223, 255, 17);
+.botones:hover,
+.botones:focus-visible{
+    background-color: #f6ff00;
+    color: #111 !important;
+    transform: translateY(-3px) scale(1.05);
+    outline: none;
+}
+
+@keyframes pulso{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(57, 198, 214, .5); }
+    50%{ box-shadow: 0 0 22px 6px rgba(57, 198, 214, .35); }
 }
 
 .greetings{
