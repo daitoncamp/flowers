@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="img/flowers.png" type="image/png" />
+    <title>Sincronizar letra</title>
+    <link rel="stylesheet" href="css/sincronizar.css" />
+  </head>
+  <body>
+    <main>
+      <h1>🌻 Sincronizar la letra</h1>
+
+      <section id="paso-1" class="paso">
+        <h2>1. Pega la letra</h2>
+        <p>Una línea por renglón, tal como quieres que aparezca en pantalla. Los renglones vacíos se ignoran.</p>
+        <textarea id="texto" rows="12" placeholder="Primera línea&#10;Segunda línea&#10;..."></textarea>
+        <p class="contador" id="contador">0 líneas</p>
+        <button id="empezar" class="principal" type="button" disabled>▶ Empezar a sincronizar</button>
+      </section>
+
+      <section id="paso-2" class="paso" hidden>
+        <h2>2. Toca al ritmo</h2>
+        <p>Cada vez que <strong>empiece a cantarse</strong> la línea de abajo, toca el botón grande o pulsa la <kbd>barra espaciadora</kbd>.</p>
+        <div class="tiempo" id="tiempo">0:00.0</div>
+        <p class="anterior" id="anterior">&nbsp;</p>
+        <button id="tap" class="tap" type="button">
+          <span class="tap__pista">Toca cuando empiece:</span>
+          <span class="tap__linea" id="siguiente"></span>
+        </button>
+        <p class="progreso" id="progreso"></p>
+        <div class="fila">
+          <button id="deshacer" type="button">↩ Deshacer (<kbd>Retroceso</kbd>)</button>
+          <button id="terminar" type="button">Terminar</button>
+        </div>
+      </section>
+
+      <section id="paso-3" class="paso" hidden>
+        <h2>3. Revisa y guarda</h2>
+        <p>Pulsa <strong>Probar</strong> para ver la letra con la música. Si una línea sale un poco tarde o temprano, ajusta todas a la vez.</p>
+        <div class="vista" id="vista">&nbsp;</div>
+        <div class="fila">
+          <button id="probar" type="button">▶ Probar</button>
+          <button id="pausar" type="button">⏸ Pausar</button>
+          <span class="ajuste">
+            Ajustar todo:
+            <button data-ajuste="-0.2" type="button">−0,2 s</button>
+            <button data-ajuste="0.2" type="button">+0,2 s</button>
+          </span>
+        </div>
+        <textarea id="resultado" rows="10" readonly></textarea>
+        <div class="fila">
+          <button id="descargar" class="principal" type="button">⬇ Descargar letra.js</button>
+          <button id="copiar" type="button">Copiar</button>
+          <button id="repetir" type="button">Volver a sincronizar</button>
+        </div>
+        <p class="ayuda">
+          Reemplaza el archivo <code>letra.js</code> del repositorio por el que descargaste (en GitHub:
+          <em>Add file → Upload files</em>) y la letra aparecerá en la página.
+        </p>
+      </section>
+    </main>
+
+    <audio id="cancion" src="sound/flores.mp3" preload="auto"></audio>
+    <script src="letra.js"></script>
+    <script src="js/sincronizar.js"></script>
+  </body>
+</html>
